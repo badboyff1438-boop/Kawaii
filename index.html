@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -129,40 +129,40 @@ h1{color:#ff2f68}
   </div>
 </div>
 
-<!-- MUSIC -->
+<!-- LOVE STORY INSTRUMENTAL -->
 <audio id="bgm" loop>
-  <source src="lovebug.mp3" type="audio/mpeg">
+  <source src="lovestory.mp3" type="audio/mpeg">
 </audio>
 
 <script>
 let started=false;
 const bgm=document.getElementById("bgm");
 
-/* Start soft music */
+/* Soft music while reading */
 function startMusic(){
   if(!started){
-    bgm.volume=0.2;   // smooth reading volume
+    bgm.volume=0.25;   // smooth background
     bgm.play();
     started=true;
   }
 }
 
-/* Smooth volume increase */
+/* Smooth volume change */
 function fadeVolume(target){
   let step=(target-bgm.volume)/30;
-  let interval=setInterval(()=>{
+  let i=setInterval(()=>{
     bgm.volume+=step;
     if(Math.abs(bgm.volume-target)<0.02){
       bgm.volume=target;
-      clearInterval(interval);
+      clearInterval(i);
     }
   },100);
 }
 
-/* Reveal moment */
+/* Reveal moment → beat up */
 function reveal(){
   document.getElementById("final").style.display="block";
-  fadeVolume(0.8); // beat up on reveal ❤️‍🔥
+  fadeVolume(0.8); // 80% volume ❤️‍🔥
 }
 
 /* Floating hearts */
